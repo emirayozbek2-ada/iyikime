@@ -426,24 +426,12 @@ const CONFIG = {
   cardText: "DOĞUM GÜNÜN KUTLU OLSUNNNN KUZUMMMMMMMM",   // printed on the card that slides out of the envelope
   tabTitle: "Doğum Günün Kutlu Olsun",                  // browser tab title
 
-  diaryTitle: "Bugün Kasım'ın 26'sı, şimdiden yazayım dedim:)",
-  diaryStart: "2026-11-26",        // first page of the diary (YYYY-MM-DD); each next entry is one day later
+  diaryTitle: "Counting down to your day",
   diaryLocale: "tr-TR",            // month and weekday names: "tr-TR" for Turkish, "en-GB" for English
-  diary: [                         // 14 pages, 26 November to 9 December. Add or remove lines freely.
-    { title: "Bugünle beraber tam 13 gün.", text: "Bu siteyi yaparken her ne kadar ağlasam da, bir yandan hastalığımdan acı çeksem de bu asla beni vazgeçtiremez. Güzelimin doğum gününe 13 gün kaldı, sonraki günleri doldurmak için sabırsızlanıyorum." },
-    { title: "A small memory", text: "Pick one tiny moment from the past that still makes you smile." },
-    { title: "Something I noticed", text: "A little habit of hers that you secretly adore." },
-    { title: "Your laugh", text: "Describe it. What does it do to your day?" },
-    { title: "A song for you", text: "Name a song that reminds you of her, and say why." },
-    { title: "What I never say enough", text: "Say it here, plainly." },
-    { title: "One week to go", text: "Seven days left. What are you most excited about?" },
-    { title: "Where we are going", text: "A place or a plan you dream about doing together." },
-    { title: "Thank you", text: "Something she did for you that she may not know mattered." },
-    { title: "What you taught me", text: "One thing you learned from her, big or small." },
-    
-    { title: "Almost there", text: "Tell her what you are planning, without spoiling it." },
-    { title: "Tomorrow is your day", text: "Write the last page before the big one." },
-    { title: "Happy birthday", text: "Today is her day. Write the page you saved for last." }
+  diary: [                         // each page has its own date (YYYY-MM-DD). The last one is the highlighted birthday page.
+    { date: "2026-11-26", title: "The countdown begins", text: "Write your first page here. Tell her why you started this diary." },
+    { date: "2026-12-08", title: "Tomorrow is your day", text: "Write the last page before the big one." },
+    { date: "2026-12-09", title: "Happy birthday", text: "Today is her day. Write the page you saved for last." }
   ],
 
   promiseTitle: "My promise to you",
@@ -506,9 +494,9 @@ intro.addEventListener("click", openLetter);
 intro.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openLetter(); } });
 
 document.getElementById("diary-title").textContent = CONFIG.diaryTitle;
-const dStart = new Date(CONFIG.diaryStart + "T12:00:00"), dList = document.getElementById("diary-list");
+const dList = document.getElementById("diary-list");
 CONFIG.diary.forEach((e, i) => {
-  const d = new Date(dStart); d.setDate(dStart.getDate() + i);
+  const d = new Date(e.date + "T12:00:00");
   const row = document.createElement("article");
   row.className = "entry" + (i === CONFIG.diary.length - 1 ? " last" : "");
   const dt = document.createElement("div"); dt.className = "dt";
